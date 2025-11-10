@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Sistemas Numéricos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Tema Futurista/Dark Mode --- */
+        
+        :root {
+            --bg-principal: #1a1a2e;  /* Azul oscuro profundo */
+            --bg-secundario: #161625; /* Contenedor */
+            --texto-principal: #e0e0e0; /* Texto claro */
+            --texto-secundario: #aaa;
+            --acento-cian: #00ffff;
+            --acento-azul: #00b0ff;
+            --error-bg: #ff2a2a33;
+            --error-borde: #ff5050;
+        }
+
+        body {
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background-color: var(--bg-principal);
+            background-image: linear-gradient(45deg, var(--bg-principal), #1e1e3f);
+            color: var(--texto-principal);
+            display: grid;
+            place-items: center;
+            min-height: 90vh;
+            margin: 0;
+            padding: 2em;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--bg-secundario);
+            border-radius: 12px;
+            padding: 30px 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 15px rgba(0, 255, 255, 0.05);
+            border: 1px solid #00ffff44; /* Borde cian sutil */
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--acento-cian);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.7); /* Efecto Neón */
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Etiqueta del formulario */
+        form label {
+            font-size: 0.9em;
+            color: var(--texto-secundario);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Campo de entrada */
+        form input[type="text"] {
+            background: #10101a;
+            border: 1px solid #00ffff55;
+            color: #ffffff;
+            padding: 15px;
+            font-size: 1.2em;
+            border-radius: 8px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        form input[type="text"]::placeholder {
+            color: #55576a;
+        }
+
+        form input[type="text"]:focus {
+            outline: none;
+            border-color: var(--acento-cian);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3); /* Resplandor al seleccionar */
+        }
+
+        /* Botón */
+        form button {
+            padding: 15px;
+            font-size: 1.2em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--bg-principal);
+            background-image: linear-gradient(90deg, var(--acento-cian), var(--acento-azul));
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        form button:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            transform: translateY(-2px); /* Eleva el botón */
+        }
+
+        /* Caja de Resultados */
+        .results {
+            margin-top: 30px;
+            background: #10101a;
+            border: 1px solid #00ffff55;
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        .results h3 {
+            margin-top: 0;
+            color: var(--acento-cian);
+            border-bottom: 1px solid #00ffff33;
+            padding-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .results p {
+            font-size: 1.2em;
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .results p strong {
+            color: var(--texto-secundario);
+            font-weight: 400;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+
+        /* Mensaje de Error */
+        .errorlist {
+            list-style: none;
+            padding: 12px;
+            margin: 0;
+            background: var(--error-bg);
+            border: 1px solid var(--error-borde);
+            border-radius: 8px;
+            color: #ffc0c0;
+            font-size: 1.1em;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <h2>Conversor de Binario</h2>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            {{ form.binary_input.label_tag }}
+            {{ form.binary_input }}
+
+            {% if form.binary_input.errors %}
+                <ul class="errorlist">
+                    {% for error in form.binary_input.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            
+            <button type="submit">Convertir</button>
+        </form>
+
+        {% if decimal is not None %}
+            <div class="results">
+                <h3>Resultados para "{{ binary_input }}":</h3>
+                <p><strong>Decimal:</strong> {{ decimal }}</p>
+                <p><strong>Octal:</strong> {{ octal }}</p>
+                <p><strong>Hexadecimal:</strong> {{ hexadecimal }}</p>
+            </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
